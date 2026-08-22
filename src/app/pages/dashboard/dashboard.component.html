@@ -1,0 +1,212 @@
+<div class="dashboard-page">
+
+  <!-- Top Navigation -->
+  <nav class="navbar navbar-expand-lg app-navbar">
+    <div class="container-fluid px-4">
+
+      <a class="navbar-brand app-brand" routerLink="/dashboard">
+        <div class="brand-icon">
+          <i class="bi bi-receipt"></i>
+        </div>
+
+        <div>
+          <div class="brand-name">Bill Pad</div>
+          <div class="brand-subtitle">Simple Billing</div>
+        </div>
+      </a>
+
+      <div class="d-flex align-items-center gap-2">
+
+        <a
+          routerLink="/company-settings"
+          class="btn btn-light settings-button">
+          <i class="bi bi-gear me-1"></i>
+          Settings
+        </a>
+
+      </div>
+
+    </div>
+  </nav>
+
+
+  <!-- Main Content -->
+  <main class="container-fluid px-4 py-4">
+
+    <!-- Welcome -->
+    <section class="welcome-section">
+
+      <div>
+        <div class="welcome-label">
+          BILLING MANAGEMENT
+        </div>
+
+        <h1>
+          Create professional bills
+          <br>
+          <span>in seconds.</span>
+        </h1>
+
+        <p>
+          Create, preview and download simple professional
+          bills without GST or complicated calculations.
+        </p>
+
+        <a
+          routerLink="/create-bill"
+          class="btn btn-primary create-bill-button">
+
+          <i class="bi bi-plus-lg me-2"></i>
+          Create New Bill
+
+        </a>
+      </div>
+
+    </section>
+
+
+    <!-- Statistics -->
+    <section class="row g-4 mt-1">
+
+      <div class="col-12 col-md-4">
+
+        <div class="stat-card">
+
+          <div class="stat-icon">
+            <i class="bi bi-receipt"></i>
+          </div>
+
+          <div>
+            <div class="stat-label">
+              Bills Created
+            </div>
+
+            <div class="stat-value">
+              0
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-12 col-md-4">
+
+        <div class="stat-card">
+
+          <div class="stat-icon">
+            <i class="bi bi-calendar-check"></i>
+          </div>
+
+          <div>
+            <div class="stat-label">
+              Bills Today
+            </div>
+
+            <div class="stat-value">
+              0
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-12 col-md-4">
+
+        <div class="stat-card">
+
+          <div class="stat-icon">
+            <i class="bi bi-building"></i>
+          </div>
+
+          <div>
+            <div class="stat-label">
+              Company
+            </div>
+
+            <div class="stat-value stat-company">
+              Not configured
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Quick Actions -->
+    <section class="quick-section mt-5">
+
+      <div class="section-heading">
+        <div>
+          <h2>Quick Actions</h2>
+          <p>Manage your bill pad</p>
+        </div>
+      </div>
+
+
+      <div class="row g-4">
+
+        <div class="col-12 col-md-6">
+
+          <a
+            routerLink="/create-bill"
+            class="quick-card">
+
+            <div class="quick-icon create-icon">
+              <i class="bi bi-file-earmark-plus"></i>
+            </div>
+
+            <div class="quick-content">
+              <h3>Create New Bill</h3>
+
+              <p>
+                Enter materials, amounts and generate
+                a professional bill.
+              </p>
+            </div>
+
+            <i class="bi bi-arrow-right quick-arrow"></i>
+
+          </a>
+
+        </div>
+
+
+        <div class="col-12 col-md-6">
+
+          <a
+            routerLink="/company-settings"
+            class="quick-card">
+
+            <div class="quick-icon settings-icon">
+              <i class="bi bi-sliders"></i>
+            </div>
+
+            <div class="quick-content">
+              <h3>Company Settings</h3>
+
+              <p>
+                Configure your company name, address,
+                phone, email and signature.
+              </p>
+            </div>
+
+            <i class="bi bi-arrow-right quick-arrow"></i>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>

@@ -1,0 +1,798 @@
+<div class="create-bill-page">
+
+  <!-- Navbar -->
+
+  <nav class="navbar app-navbar">
+
+    <div class="container-fluid px-4">
+
+      <a
+        routerLink="/dashboard"
+        class="navbar-brand app-brand">
+
+        <div class="brand-icon">
+          <i class="bi bi-receipt"></i>
+        </div>
+
+        <div>
+
+          <div class="brand-name">
+            Bill Pad
+          </div>
+
+          <div class="brand-subtitle">
+            Create Bill
+          </div>
+
+        </div>
+
+      </a>
+
+
+      <div class="d-flex gap-2">
+
+        <button
+          type="button"
+          class="btn btn-light"
+          (click)="resetBill()">
+
+          <i class="bi bi-arrow-counterclockwise me-1"></i>
+
+          Reset
+
+        </button>
+
+
+        <a
+          routerLink="/dashboard"
+          class="btn btn-light">
+
+          <i class="bi bi-arrow-left me-1"></i>
+
+          Dashboard
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+
+  <!-- Main -->
+
+  <main class="container-fluid px-4 py-4">
+
+    <div class="page-heading">
+
+      <div>
+
+        <div class="heading-label">
+          BILLING
+        </div>
+
+        <h1>
+          Create New Bill
+        </h1>
+
+        <p>
+          Enter the bill details and see the
+          live preview on the right.
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="row g-4">
+
+
+      <!-- ================================= -->
+      <!-- LEFT SIDE - BILL FORM -->
+      <!-- ================================= -->
+
+      <div class="col-xl-5">
+
+        <div class="form-card">
+
+
+          <!-- Bill Information -->
+
+          <div class="form-section">
+
+            <div class="section-title">
+
+              <div class="section-icon">
+                <i class="bi bi-file-earmark-text"></i>
+              </div>
+
+              <div>
+
+                <h2>
+                  Bill Information
+                </h2>
+
+                <p>
+                  Basic bill details
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <div class="row g-3">
+
+              <div class="col-md-6">
+
+                <label class="form-label">
+                  Bill Number
+                </label>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  [(ngModel)]="bill.billNumber">
+
+              </div>
+
+
+              <div class="col-md-6">
+
+                <label class="form-label">
+                  Bill Date
+                </label>
+
+                <input
+                  type="date"
+                  class="form-control"
+                  [(ngModel)]="bill.billDate">
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <hr>
+
+
+          <!-- Customer -->
+
+          <div class="form-section">
+
+            <div class="section-title">
+
+              <div class="section-icon">
+                <i class="bi bi-person"></i>
+              </div>
+
+              <div>
+
+                <h2>
+                  Customer Details
+                </h2>
+
+                <p>
+                  Customer information is optional
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <div class="mb-3">
+
+              <label class="form-label">
+                Customer Name
+              </label>
+
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="bill.customerName"
+                placeholder="Enter customer name">
+
+            </div>
+
+
+            <div class="row g-3">
+
+              <div class="col-md-6">
+
+                <label class="form-label">
+                  Phone Number
+                </label>
+
+                <input
+                  type="tel"
+                  class="form-control"
+                  [(ngModel)]="bill.customerPhone"
+                  placeholder="9876543210">
+
+              </div>
+
+
+              <div class="col-md-6">
+
+                <label class="form-label">
+                  Email
+                </label>
+
+                <input
+                  type="email"
+                  class="form-control"
+                  [(ngModel)]="bill.customerEmail"
+                  placeholder="customer@email.com">
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <hr>
+
+
+          <!-- Materials -->
+
+          <div class="form-section">
+
+            <div class="section-title materials-heading">
+
+              <div class="section-title-left">
+
+                <div class="section-icon">
+                  <i class="bi bi-box-seam"></i>
+                </div>
+
+                <div>
+
+                  <h2>
+                    Materials / Items
+                  </h2>
+
+                  <p>
+                    Add the materials and their amounts
+                  </p>
+
+                </div>
+
+              </div>
+
+
+              <button
+                type="button"
+                class="btn btn-dark add-item-button"
+                (click)="addItem()">
+
+                <i class="bi bi-plus-lg me-1"></i>
+
+                Add Item
+
+              </button>
+
+            </div>
+
+
+            <!-- Items -->
+
+            <div class="items-list">
+
+              <div
+                class="item-row"
+                *ngFor="let item of bill.items; let i = index">
+
+
+                <div class="item-number">
+                  {{ i + 1 }}
+                </div>
+
+
+                <div class="item-name">
+
+                  <label>
+                    Material / Item
+                  </label>
+
+                  <input
+                    type="text"
+                    class="form-control"
+                    [(ngModel)]="item.materialName"
+                    placeholder="Example: Photo Booth">
+
+                </div>
+
+
+                <div class="item-amount">
+
+                  <label>
+                    Amount
+                  </label>
+
+                  <div class="amount-input">
+
+                    <span>₹</span>
+
+                    <input
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      class="form-control"
+                      [(ngModel)]="item.amount"
+                      (ngModelChange)="calculateTotal()"
+                      placeholder="0.00">
+
+                  </div>
+
+                </div>
+
+
+                <button
+                  *ngIf="bill.items.length > 1"
+                  type="button"
+                  class="remove-item"
+                  title="Remove item"
+                  (click)="removeItem(i)">
+
+                  <i class="bi bi-trash3"></i>
+
+                </button>
+
+              </div>
+
+            </div>
+
+
+            <!-- Total -->
+
+            <div class="total-box">
+
+              <span>
+                Total Amount
+              </span>
+
+              <strong>
+                ₹ {{ formatAmount(bill.totalAmount) }}
+              </strong>
+
+            </div>
+
+          </div>
+
+
+          <hr>
+
+
+          <!-- Notes -->
+
+          <div class="form-section">
+
+            <div class="section-title">
+
+              <div class="section-icon">
+                <i class="bi bi-chat-left-text"></i>
+              </div>
+
+              <div>
+
+                <h2>
+                  Notes
+                </h2>
+
+                <p>
+                  Optional message for the customer
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <textarea
+              class="form-control"
+              rows="3"
+              [(ngModel)]="bill.notes"
+              placeholder="Thank you for your business...">
+            </textarea>
+
+          </div>
+
+
+        </div>
+
+      </div>
+
+
+      <!-- ================================= -->
+      <!-- RIGHT SIDE - PREVIEW -->
+      <!-- ================================= -->
+
+      <div class="col-xl-7">
+
+        <div class="preview-wrapper">
+
+          <div class="preview-topbar">
+
+            <div>
+
+              <div class="preview-label">
+                LIVE PREVIEW
+              </div>
+
+              <h2>
+                Bill Preview
+              </h2>
+
+            </div>
+
+            <span class="live-indicator">
+              <span></span>
+              Live
+            </span>
+
+          </div>
+
+          <div class="pdf-actions">
+
+  <button
+    type="button"
+    class="btn btn-dark"
+    [disabled]="isGeneratingPdf"
+    (click)="downloadPdf()">
+
+    <i class="bi bi-file-earmark-pdf me-2"></i>
+
+    {{
+      isGeneratingPdf
+        ? 'Generating...'
+        : 'Download PDF'
+    }}
+
+  </button>
+
+
+  <button
+    type="button"
+    class="btn btn-outline-dark"
+    [disabled]="isGeneratingPdf"
+    (click)="printPdf()">
+
+    <i class="bi bi-printer me-2"></i>
+
+    Print
+
+  </button>
+
+
+  <button
+    type="button"
+    class="btn btn-outline-dark"
+    [disabled]="isGeneratingPdf"
+    (click)="sharePdf()">
+
+    <i class="bi bi-share me-2"></i>
+
+    Share
+
+  </button>
+
+</div>
+
+
+          <!-- Bill Paper -->
+
+          <div
+            id="bill-preview"
+            class="bill-paper">
+
+
+            <!-- Company Header -->
+
+            <div class="bill-header">
+
+
+              <div
+                class="bill-logo"
+                *ngIf="companySettings?.logo">
+
+                <img
+                  [src]="companySettings?.logo"
+                  alt="Company Logo">
+
+              </div>
+
+
+              <div class="company-info">
+
+                <h1>
+                  {{
+                    companySettings?.companyName ||
+                    'YOUR COMPANY NAME'
+                  }}
+                </h1>
+
+                <p>
+                  {{
+                    companySettings?.address ||
+                    'Your business address'
+                  }}
+                </p>
+
+
+                <div class="company-contact">
+
+                  <span
+                    *ngIf="companySettings?.phone">
+
+                    <i class="bi bi-telephone"></i>
+
+                    {{ companySettings?.phone }}
+
+                  </span>
+
+
+                  <span
+                    *ngIf="companySettings?.email">
+
+                    <i class="bi bi-envelope"></i>
+
+                    {{ companySettings?.email }}
+
+                  </span>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <div class="bill-divider"></div>
+
+
+            <!-- Bill Title -->
+
+            <div class="bill-title-row">
+
+              <div>
+
+                <div class="bill-title">
+                  BILL
+                </div>
+
+                <div class="bill-subtitle">
+                  Payment Receipt
+                </div>
+
+              </div>
+
+
+              <div class="bill-meta">
+
+                <div>
+
+                  <span>
+                    Bill No.
+                  </span>
+
+                  <strong>
+                    {{ bill.billNumber }}
+                  </strong>
+
+                </div>
+
+
+                <div>
+
+                  <span>
+                    Date
+                  </span>
+
+                  <strong>
+                    {{ getFormattedDate(bill.billDate) }}
+                  </strong>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- Customer -->
+
+            <div
+              class="customer-box"
+              *ngIf="
+                bill.customerName ||
+                bill.customerPhone ||
+                bill.customerEmail
+              ">
+
+              <div class="customer-label">
+                BILL TO
+              </div>
+
+              <div class="customer-name"
+                *ngIf="bill.customerName">
+
+                {{ bill.customerName }}
+
+              </div>
+
+
+              <div class="customer-contact">
+
+                <span
+                  *ngIf="bill.customerPhone">
+
+                  {{ bill.customerPhone }}
+
+                </span>
+
+                <span
+                  *ngIf="bill.customerEmail">
+
+                  {{ bill.customerEmail }}
+
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <!-- Items Table -->
+
+            <table class="bill-items-table">
+
+              <thead>
+
+                <tr>
+
+                  <th>
+                    #
+                  </th>
+
+                  <th>
+                    MATERIAL / ITEM
+                  </th>
+
+                  <th class="amount-column">
+                    AMOUNT
+                  </th>
+
+                </tr>
+
+              </thead>
+
+
+              <tbody>
+
+                <tr
+                  *ngFor="
+                    let item of bill.items;
+                    let i = index
+                  ">
+
+                  <td>
+                    {{ i + 1 }}
+                  </td>
+
+                  <td>
+
+                    {{
+                      item.materialName ||
+                      'Material / Item'
+                    }}
+
+                  </td>
+
+                  <td class="amount-column">
+
+                    ₹
+                    {{ formatAmount(item.amount) }}
+
+                  </td>
+
+                </tr>
+
+              </tbody>
+
+            </table>
+
+
+            <!-- Total -->
+
+            <div class="bill-total-section">
+
+              <div class="total-label">
+                TOTAL AMOUNT
+              </div>
+
+              <div class="total-amount">
+                ₹ {{ formatAmount(bill.totalAmount) }}
+              </div>
+
+            </div>
+
+
+            <!-- Notes -->
+
+            <div
+              class="bill-notes"
+              *ngIf="bill.notes">
+
+              <div class="notes-title">
+                NOTES
+              </div>
+
+              <p>
+                {{ bill.notes }}
+              </p>
+
+            </div>
+
+
+            <!-- Signature -->
+
+            <div class="bill-signature">
+
+              <div
+                class="signature-image"
+                *ngIf="companySettings?.signature">
+
+                <img
+                  [src]="companySettings?.signature"
+                  alt="Signature">
+
+              </div>
+
+
+              <div class="signature-line"></div>
+
+              <strong>
+
+                {{
+                  companySettings?.signerName ||
+                  'Authorized Signature'
+                }}
+
+              </strong>
+
+
+              <span
+                *ngIf="companySettings?.designation">
+
+                {{ companySettings?.designation }}
+
+              </span>
+
+            </div>
+
+
+            <!-- Footer -->
+
+            <div class="bill-footer">
+
+              Thank you for your business.
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>

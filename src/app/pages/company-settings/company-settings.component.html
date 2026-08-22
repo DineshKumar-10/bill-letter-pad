@@ -1,0 +1,540 @@
+<div class="settings-page">
+
+  <!-- Navbar -->
+  <nav class="navbar app-navbar">
+
+    <div class="container-fluid px-4">
+
+      <a
+        routerLink="/dashboard"
+        class="navbar-brand app-brand">
+
+        <div class="brand-icon">
+          <i class="bi bi-receipt"></i>
+        </div>
+
+        <div>
+          <div class="brand-name">
+            Bill Pad
+          </div>
+
+          <div class="brand-subtitle">
+            Company Settings
+          </div>
+        </div>
+
+      </a>
+
+      <a
+        routerLink="/dashboard"
+        class="btn btn-light back-button">
+
+        <i class="bi bi-arrow-left me-1"></i>
+
+        Dashboard
+
+      </a>
+
+    </div>
+
+  </nav>
+
+
+  <!-- Main -->
+  <main class="container py-4">
+
+    <div class="page-heading">
+
+      <div>
+        <div class="heading-label">
+          LETTER PAD
+        </div>
+
+        <h1>
+          Company Settings
+        </h1>
+
+        <p>
+          These details will automatically appear
+          on every bill.
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="row g-4">
+
+      <!-- Form -->
+      <div class="col-lg-7">
+
+        <div class="settings-card">
+
+          <div class="card-header-custom">
+
+            <div class="header-icon">
+              <i class="bi bi-building"></i>
+            </div>
+
+            <div>
+              <h2>
+                Business Information
+              </h2>
+
+              <p>
+                Enter your default letter-pad details.
+              </p>
+            </div>
+
+          </div>
+
+
+          <div class="card-body-custom">
+
+            <!-- Company Name -->
+
+            <div class="mb-4">
+
+              <label class="form-label">
+                Company / Business Name
+                <span>*</span>
+              </label>
+
+              <input
+                type="text"
+                class="form-control form-control-lg"
+                [(ngModel)]="settings.companyName"
+                placeholder="Example: DSLR Mirror Photo Booth">
+
+            </div>
+
+
+            <!-- Address -->
+
+            <div class="mb-4">
+
+              <label class="form-label">
+                Address
+                <span>*</span>
+              </label>
+
+              <textarea
+                class="form-control"
+                rows="3"
+                [(ngModel)]="settings.address"
+                placeholder="Enter your complete business address">
+              </textarea>
+
+            </div>
+
+
+            <div class="row g-3">
+
+              <!-- Phone -->
+
+              <div class="col-md-6">
+
+                <label class="form-label">
+                  Phone Number
+                  <span>*</span>
+                </label>
+
+                <div class="input-group">
+
+                  <span class="input-group-text">
+                    <i class="bi bi-telephone"></i>
+                  </span>
+
+                  <input
+                    type="tel"
+                    class="form-control"
+                    [(ngModel)]="settings.phone"
+                    placeholder="9876543210">
+
+                </div>
+
+              </div>
+
+
+              <!-- Email -->
+
+              <div class="col-md-6">
+
+                <label class="form-label">
+                  Email
+                  <span>*</span>
+                </label>
+
+                <div class="input-group">
+
+                  <span class="input-group-text">
+                    <i class="bi bi-envelope"></i>
+                  </span>
+
+                  <input
+                    type="email"
+                    class="form-control"
+                    [(ngModel)]="settings.email"
+                    placeholder="example@gmail.com">
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <hr class="my-4">
+
+
+            <!-- Logo -->
+
+            <div class="mb-4">
+
+              <label class="form-label">
+                Company Logo
+              </label>
+
+              <div class="upload-area">
+
+                <div
+                  class="upload-preview"
+                  *ngIf="settings.logo">
+
+                  <img
+                    [src]="settings.logo"
+                    alt="Company Logo">
+
+                </div>
+
+
+                <div
+                  class="upload-placeholder"
+                  *ngIf="!settings.logo">
+
+                  <i class="bi bi-image"></i>
+
+                  <span>
+                    No logo selected
+                  </span>
+
+                </div>
+
+
+                <div class="upload-actions">
+
+                  <label class="btn btn-outline-dark">
+
+                    <i class="bi bi-upload me-1"></i>
+
+                    {{
+                      settings.logo
+                        ? 'Change Logo'
+                        : 'Upload Logo'
+                    }}
+
+                    <input
+                      type="file"
+                      hidden
+                      accept="image/*"
+                      (change)="onLogoSelected($event)">
+
+                  </label>
+
+
+                  <button
+                    *ngIf="settings.logo"
+                    type="button"
+                    class="btn btn-outline-danger"
+                    (click)="removeLogo()">
+
+                    <i class="bi bi-trash"></i>
+
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- Signature -->
+
+            <div class="mb-4">
+
+              <label class="form-label">
+                Signature
+              </label>
+
+              <div class="upload-area">
+
+                <div
+                  class="signature-preview"
+                  *ngIf="settings.signature">
+
+                  <img
+                    [src]="settings.signature"
+                    alt="Signature">
+
+                </div>
+
+
+                <div
+                  class="upload-placeholder"
+                  *ngIf="!settings.signature">
+
+                  <i class="bi bi-pen"></i>
+
+                  <span>
+                    No signature selected
+                  </span>
+
+                </div>
+
+
+                <div class="upload-actions">
+
+                  <label class="btn btn-outline-dark">
+
+                    <i class="bi bi-upload me-1"></i>
+
+                    {{
+                      settings.signature
+                        ? 'Change Signature'
+                        : 'Upload Signature'
+                    }}
+
+                    <input
+                      type="file"
+                      hidden
+                      accept="image/*"
+                      (change)="onSignatureSelected($event)">
+
+                  </label>
+
+
+                  <button
+                    *ngIf="settings.signature"
+                    type="button"
+                    class="btn btn-outline-danger"
+                    (click)="removeSignature()">
+
+                    <i class="bi bi-trash"></i>
+
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <div class="row g-3">
+
+              <div class="col-md-6">
+
+                <label class="form-label">
+                  Signer Name
+                </label>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  [(ngModel)]="settings.signerName"
+                  placeholder="Your name">
+
+              </div>
+
+
+              <div class="col-md-6">
+
+                <label class="form-label">
+                  Designation
+                </label>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  [(ngModel)]="settings.designation"
+                  placeholder="Owner / Manager">
+
+              </div>
+
+            </div>
+
+
+            <!-- Save -->
+
+            <div class="save-area">
+
+              <button
+                type="button"
+                class="btn btn-primary save-button"
+                (click)="saveSettings()">
+
+                <i class="bi bi-check-lg me-2"></i>
+
+                Save Company Settings
+
+              </button>
+
+
+              <div
+                class="save-success"
+                *ngIf="saved">
+
+                <i class="bi bi-check-circle-fill"></i>
+
+                Settings saved successfully.
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Preview -->
+      <div class="col-lg-5">
+
+        <div class="preview-card">
+
+          <div class="preview-header">
+
+            <div>
+              <h2>
+                Letter Pad Preview
+              </h2>
+
+              <p>
+                This is how your bill header
+                will look.
+              </p>
+            </div>
+
+            <i class="bi bi-eye"></i>
+
+          </div>
+
+
+          <div class="letter-preview">
+
+            <div
+              class="preview-logo"
+              *ngIf="settings.logo">
+
+              <img
+                [src]="settings.logo"
+                alt="Logo">
+
+            </div>
+
+
+            <div class="preview-company">
+
+              <h3>
+                {{
+                  settings.companyName ||
+                  'Your Company Name'
+                }}
+              </h3>
+
+              <p>
+                {{
+                  settings.address ||
+                  'Your business address'
+                }}
+              </p>
+
+              <div class="preview-contact">
+
+                <span>
+                  <i class="bi bi-telephone"></i>
+                  {{
+                    settings.phone ||
+                    'Phone Number'
+                  }}
+                </span>
+
+                <span>
+                  <i class="bi bi-envelope"></i>
+                  {{
+                    settings.email ||
+                    'Email Address'
+                  }}
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <div class="preview-line"></div>
+
+
+            <div class="preview-bill-title">
+              BILL
+            </div>
+
+
+            <div class="preview-placeholder-table">
+
+              <div>
+                <span>Material</span>
+                <span>Amount</span>
+              </div>
+
+              <div>
+                <span>Sample Material</span>
+                <span>₹ 0.00</span>
+              </div>
+
+              <div class="preview-total">
+                <span>Total</span>
+                <span>₹ 0.00</span>
+              </div>
+
+            </div>
+
+
+            <div
+              class="preview-signature"
+              *ngIf="settings.signature">
+
+              <img
+                [src]="settings.signature"
+                alt="Signature">
+
+              <div>
+                {{
+                  settings.signerName ||
+                  'Authorized Signature'
+                }}
+              </div>
+
+              <small
+                *ngIf="settings.designation">
+
+                {{ settings.designation }}
+
+              </small>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
